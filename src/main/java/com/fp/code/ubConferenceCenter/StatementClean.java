@@ -50,7 +50,6 @@ public class StatementClean {
             case COOKIES -> 15;
         };
     }
-
     private int getTax(CatalogItem item, int price) {
         return switch (item) {
             case SMALL_ROOM, LARGE_ROOM, PROJECTOR ->
