@@ -10,8 +10,23 @@ import java.util.List;
  * the calculatePrice and isEligibleForDiscount functions.
  */
 public class StatementClean {
-    public enum CatalogItem {SMALL_ROOM, LARGE_ROOM,
-        PROJECTOR, COFFEE, COOKIES}
+
+
+    public enum CatalogItem {
+        SMALL_ROOM(100, .05),
+        LARGE_ROOM(150, .05),
+        PROJECTOR(50, .05),
+        COFFEE(10, 0),
+        COOKIES(15, 0);
+
+        private double taxRate;
+        private int unitPrice;
+
+        CatalogItem(int unitPrice, double taxRate) {
+            this.unitPrice = unitPrice;
+            this.taxRate = taxRate;
+        }
+    }
 
     public record RentalItem(CatalogItem type,
                              int days,
@@ -33,23 +48,14 @@ public class StatementClean {
     }
 
     public void rent(CatalogItem item, int days) {
-        int unitPrice = getUnitPrice(item);
+        int unitPrice = item.unitPrice;
         int price = calculatePrice(item, days, unitPrice);
-        int thisTax = getTax(item, price);
+        int thisTax = (int) Math.round(price * item.taxRate);
         items.add(new RentalItem(item, days, unitPrice, price, thisTax));
         subtotal += price;
         tax += thisTax;
     }
 
-    private int getUnitPrice(CatalogItem item) {
-        return switch (item) {
-            case SMALL_ROOM -> 100;
-            case LARGE_ROOM -> 150;
-            case PROJECTOR -> 50;
-            case COFFEE -> 10;
-            case COOKIES -> 15;
-        };
-    }
     private int getTax(CatalogItem item, int price) {
         return switch (item) {
             case SMALL_ROOM, LARGE_ROOM, PROJECTOR ->
@@ -70,35 +76,6 @@ public class StatementClean {
             case PROJECTOR, COFFEE, COOKIES-> false;
         };
     }
-
-
-//    public void rent(CatalogItem item, int days) {
-//        int unitPrice = switch (item) {
-//            case SMALL_ROOM -> 100;
-//            case LARGE_ROOM -> 150;
-//            case PROJECTOR -> 50;
-//            case COFFEE -> 10;
-//            case COOKIES -> 15;
-//        };
-//
-//        boolean eligibleForDiscount = switch (item) {
-//            case SMALL_ROOM, LARGE_ROOM -> days == 5;
-//            case PROJECTOR, COFFEE, COOKIES-> false;
-//        };
-//
-//        int price = unitPrice * days;
-//
-//        if (eligibleForDiscount) price = (int) Math.round(price * .9);
-//
-//        subtotal += price;
-//        int thisTax = switch (item) {
-//            case SMALL_ROOM, LARGE_ROOM, PROJECTOR ->
-//                    (int) Math.round(price * .05);
-//            case COFFEE,COOKIES -> 0;
-//        };
-//        tax += thisTax;
-//        items.add(new RentalItem(item, days, unitPrice, price, thisTax));
-//    }
 
     public RentalItem[] getItems() {
         List<RentalItem> items = new ArrayList<>(this.items);
