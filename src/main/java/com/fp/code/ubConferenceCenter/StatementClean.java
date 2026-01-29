@@ -11,23 +11,6 @@ import java.util.List;
  */
 public class StatementClean {
 
-
-    public enum CatalogItem {
-        SMALL_ROOM(100, .05),
-        LARGE_ROOM(150, .05),
-        PROJECTOR(50, .05),
-        COFFEE(10, 0),
-        COOKIES(15, 0);
-
-        private double taxRate;
-        private int unitPrice;
-
-        CatalogItem(int unitPrice, double taxRate) {
-            this.unitPrice = unitPrice;
-            this.taxRate = taxRate;
-        }
-    }
-
     public record RentalItem(CatalogItem type,
                              int days,
                              int unitPrice,
