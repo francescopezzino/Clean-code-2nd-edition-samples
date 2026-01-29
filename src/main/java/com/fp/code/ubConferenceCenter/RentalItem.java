@@ -1,6 +1,6 @@
 package com.fp.code.ubConferenceCenter;
 
-public record RentalItem(CatalogItem type,
+public record RentalItem(String type,
                          int days,
                          int unitPrice,
                          int price,
