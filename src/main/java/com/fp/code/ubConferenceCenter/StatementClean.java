@@ -11,13 +11,6 @@ import java.util.List;
  */
 public class StatementClean {
 
-    public record RentalItem(CatalogItem type,
-                             int days,
-                             int unitPrice,
-                             int price,
-                             int tax) {
-    }
-
     public record Totals(int subtotal, int tax) {
     }
 
