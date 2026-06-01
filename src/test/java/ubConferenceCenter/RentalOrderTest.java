@@ -9,6 +9,7 @@ import com.fp.code.ubConferenceCenter.bonuses.CookieBonus;
 import com.fp.code.ubConferenceCenter.catalogitems.Coffee;
 import com.fp.code.ubConferenceCenter.catalogitems.Cookies;
 import com.fp.code.ubConferenceCenter.catalogitems.LargeRoom;
+import com.fp.code.ubConferenceCenter.catalogitems.Projector;
 import com.fp.code.ubConferenceCenter.catalogitems.SmallRoom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -18,6 +19,7 @@ public class RentalOrderTest {
     private final LargeRoom LARGE_ROOM = new LargeRoom();
     private final Coffee COFFEE = new Coffee();
     private final Cookies COOKIES = new Cookies();
+    private final Projector PROJECTOR = new Projector();
     private RentalOrder order;
 
     @BeforeEach
@@ -71,7 +73,7 @@ public class RentalOrderTest {
     }
 
     @Test
-    public void oneSmallRoomForOneWeek() throws Exception {
+    public void oneSmallRoomForFiveDays() throws Exception {
         order.rent(SMALL_ROOM, 5);
         RentalItem[] receipt = order.getReceipt();
         assertEquals(1, receipt.length);
@@ -135,5 +137,23 @@ public class RentalOrderTest {
         assertTypeDaysUnitTotalTax(receipt[0], "LARGE_ROOM", 5, 150, 675, 34);
         assertTypeDaysUnitTotalTax(receipt[1], "COFFEE", 5, 10, 50, 0);
         assertTypeDaysUnitTotalTax(receipt[2], "COOKIES", 5, 0, 0, 0);
+    }
+
+    @Test
+    public void oneProjectorForThreeDays() throws Exception {
+        order.rent(PROJECTOR, 3);
+        RentalItem[] receipt = order.getReceipt();
+        assertEquals(1, receipt.length);
+        assertTypeDaysUnitTotalTax(receipt[0], "PROJECTOR", 3, 50, 150, 8);
+        assertTotalAndTax(150, 8); /* 5% tax, no discount */
+    }
+
+    @Test
+    public void oneProjectorForFiveDaysNoDiscount() throws Exception {
+        order.rent(PROJECTOR, 5);
+        RentalItem[] receipt = order.getReceipt();
+        assertEquals(1, receipt.length);
+        assertTypeDaysUnitTotalTax(receipt[0], "PROJECTOR", 5, 50, 250, 13);
+        assertTotalAndTax(250, 13); /* 5% tax, no discount even for 5 days */
     }
 }

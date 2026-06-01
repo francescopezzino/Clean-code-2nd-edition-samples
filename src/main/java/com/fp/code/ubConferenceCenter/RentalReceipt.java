@@ -10,7 +10,7 @@ public class RentalReceipt {
         items.add(item);
     }
 
-    public RentalItem[] finalize(List<Bonus> bonuses) {
+    public RentalItem[] buildReceipt(List<Bonus> bonuses) {
         List<RentalItem> finalItems = new ArrayList<>(this.items);
         finalItems.addAll(addBonuses(bonuses));
         return finalItems.toArray(new RentalItem[0]);

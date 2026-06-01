@@ -12,12 +12,13 @@ public class ItemList {
     }
 
     public RentalItem[] getItems() {
-        boolean largeRoomFiveDays = items.stream().anyMatch(
+        List<RentalItem> result = new ArrayList<>(this.items);
+        boolean largeRoomFiveDays = result.stream().anyMatch(
                 item -> item.type().equals("LARGE_ROOM") && item.days() == 5);
-        boolean coffeeFiveDays = items.stream().anyMatch(
+        boolean coffeeFiveDays = result.stream().anyMatch(
                 item -> item.type().equals("COFFEE") && item.days() == 5);
         if (largeRoomFiveDays && coffeeFiveDays)
-            items.add(new RentalItem("COOKIES", 5, 0, 0, 0));
-        return items.toArray(new RentalItem[0]);
+            result.add(new RentalItem("COOKIES", 5, 0, 0, 0));
+        return result.toArray(new RentalItem[0]);
     }
 }

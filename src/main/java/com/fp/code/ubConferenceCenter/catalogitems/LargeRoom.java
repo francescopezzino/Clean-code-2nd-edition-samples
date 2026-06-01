@@ -8,6 +8,7 @@ public class LargeRoom implements CatalogItem {
         return days == 5;
     }
 
+    @Override
     public int getDiscountedPrice(int days) {
         double discountRate = (days == 5) ? 0.9 : 1.0;
         return (int) Math.round(getUnitPrice() * days * discountRate);
@@ -15,7 +16,7 @@ public class LargeRoom implements CatalogItem {
 
     @Override
     public int getUnitPrice() {
-        return 100;
+        return 150;
     }
 
     @Override
