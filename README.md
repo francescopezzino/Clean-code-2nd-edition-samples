@@ -8,7 +8,7 @@
 The OCP suggests that when we add a new feature, we should add that new feature in one place, not in many places.
 
 
-What modules ought to be recompiled if we add NotePads to CatalogItem? Answer: CatalogItem.java (of course) and probably5 Statement.java because it depends upon CatalogItem.java. Now ask yourself whether Statement.java should have to be recompiled.
+What modules ought to be recompiled if we add NotePads to CatalogItem? Answer: CatalogItem.java (of course) and probably Statement.java because it depends upon CatalogItem.java. Now ask yourself whether Statement.java should have to be recompiled.
 
 I contend that at least the rent function of Statement.java should not have to be recompiled when we add NotePads, because nothing within that function needs to know anything about NotePads.
 

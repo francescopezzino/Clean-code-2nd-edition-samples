@@ -8,6 +8,7 @@ public class Coffee implements CatalogItem {
         return false;
     }
 
+    @Override
     public int getDiscountedPrice(int days) {
         return getUnitPrice() * days;
     }

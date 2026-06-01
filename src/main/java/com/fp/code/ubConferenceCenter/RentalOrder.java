@@ -32,7 +32,7 @@ public class RentalOrder {
     }
 
     public RentalItem[] getReceipt() {
-        return receipt.finalize(bonuses);
+        return receipt.buildReceipt(bonuses);
     }
 
     public String getCustomerName() {
